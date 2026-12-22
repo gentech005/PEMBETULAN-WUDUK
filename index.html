@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengambil Wuduk - Panduan & Amalan Interaktif</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Amiri (for crisp Arabic script) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        emeraldSoft: {
+                            50: '#F0FDF9',
+                            100: '#CCFBEF',
+                            500: '#10B981',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                            800: '#115E59',
+                            900: '#134E4A',
+                        },
+                        goldAccent: {
+                            100: '#FEF3C7',
+                            400: '#FBBF24',
+                            500: '#D97706',
+                            600: '#B45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1F2937;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            line-height: 2.2;
+            direction: rtl;
+        }
+        /* Ripple animation for practice tap button */
+        @keyframes ripple {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.5); }
+            70% { transform: scale(1); box-shadow: 0 0 0 18px rgba(13, 148, 136, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+        }
+        .animate-tap-pulse {
+            animation: ripple 0.5s ease-out;
+        }
+        /* Smooth fade transition for tabs */
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for horizontal nav on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle geometric pattern background */
+        .islamic-pattern {
+            background-image: radial-gradient(#0D9488 0.7px, transparent 0.7px), radial-gradient(#0D9488 0.7px, #FAF8F5 0.7px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            background-color: #FAF8F5;
+        }
+    </style>
+</head>
+<body class="islamic-pattern min-h-screen flex flex-col antialiased selection:bg-teal-200 selection:text-teal-900">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-teal-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
+                <!-- Logo / Brand -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('utama')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-800 flex items-center justify-center text-white shadow-md">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-teal-900 leading-tight">Mengambil Wuduk</h1>
+                        <p class="text-xs text-teal-600 font-medium">Panduan & Amalan Harian</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex overflow-x-auto no-scrollbar gap-1.5 pb-1 sm:pb-0" aria-label="Navigasi Utama">
+                    <button onclick="switchTab('utama')" id="nav-utama" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 bg-teal-700 text-white shadow-sm">
+                        Utama
+                    </button>
+                    <button onclick="switchTab('panduan')" id="nav-panduan" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-teal-800 hover:bg-teal-50">
+                        Panduan
+                    </button>
+                    <button onclick="switchTab('amalan')" id="nav-amalan" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-teal-800 hover:bg-teal-50">
+                        Mod Amalan
+                    </button>
+                    <button onclick="switchTab('batal')" id="nav-batal" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-teal-800 hover:bg-teal-50">
+                        Batal Wuduk
+                    </button>
+                    <button onclick="switchTab('kuiz')" id="nav-kuiz" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-teal-800 hover:bg-teal-50">
+                        Kuiz
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ============================================== -->
+        <!-- 1. BAHAGIAN UTAMA / PENGENALAN                 -->
+        <!-- ============================================== -->
+        <section id="tab-utama" class="tab-panel active space-y-6">
+            <!-- Hero Card -->
+            <div class="bg-gradient-to-br from-teal-800 via-teal-700 to-emerald-800 rounded-3xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+                <!-- Decorative circle -->
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-amber-400/20 rounded-full blur-2xl"></div>
+
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold tracking-wide mb-4">
+                        ✨ Panduan Ibadah Bersuci
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-bold mb-4 leading-tight">
+                        Sempurnakan Wuduk, <br class="hidden sm:block">Tenangkan Jiwa Dalam Solat
+                    </h2>
+                    <p class="text-teal-50 text-sm sm:text-base leading-relaxed mb-7">
+                        Wuduk adalah syarat sah solat serta amalan bersuci yang menyegarkan jasmani dan rohani. Aplikasi ini membantu anda mempelajari langkah wuduk mengikut tertib yang betul, membezakan antara rukun dan sunat, serta berlatih secara interaktif.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('panduan')" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-teal-950 font-semibold text-sm shadow-md transition-all transform active:scale-95 flex items-center gap-2">
+                            <span>📖</span> Mula Belajar
+                        </button>
+                        <button onclick="switchTab('amalan')" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold text-sm transition-all transform active:scale-95 flex items-center gap-2">
+                            <span>💧</span> Terus ke Mod Amalan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Niat Wuduk Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-teal-100">
+                <div class="flex items-center justify-between border-b border-teal-50 pb-4 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold">ن</span>
+                        <h3 class="text-lg font-bold text-teal-900">Niat Mengambil Wuduk</h3>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold border border-teal-200">
+                        Rukun (Wajib)
+                    </span>
+                </div>
+
+                <div class="bg-cream rounded-2xl p-6 text-center border border-amber-200/60 space-y-4">
+                    <p class="arabic-text text-3xl sm:text-4xl text-teal-900 font-bold tracking-wide">
+                        نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالَى
+                    </p>
+                    <p class="text-amber-700 font-semibold italic text-base sm:text-lg">
+                        "Nawaitul wudhu-a liraf'il hadathil asghari fardhan lillahi ta'ala"
+                    </p>
+                    <p class="text-gray-600 text-sm sm:text-base max-w-lg mx-auto">
+                        <span class="font-semibold text-teal-800">Maksudnya:</span> "Sahaja aku berwuduk kerana mengangkat hadas kecil fardu kerana Allah Taala."
+                    </p>
+                </div>
+                <p class="text-xs text-gray-500 mt-4 text-center">
+                    *Niat dilakukan di dalam hati serentak ketika air mula membasuh bahagian muka.
+                </p>
+            </div>
+
+            <!-- Info Highlights Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm flex flex-col gap-2">
+                    <span class="text-2xl">✅</span>
+                    <h4 class="font-bold text-teal-900 text-sm">6 Rukun Wuduk</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">Perkara wajib yang mesti dilakukan. Jika ditinggalkan salah satu, wuduk tidak sah.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm flex flex-col gap-2">
+                    <span class="text-2xl">🌿</span>
+                    <h4 class="font-bold text-teal-900 text-sm">Amalan Sunat</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">Digalakkan untuk menyempurnakan pahala dan kebersihan seperti berkumur dan membasuh telinga.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm flex flex-col gap-2">
+                    <span class="text-2xl">⏱️</span>
+                    <h4 class="font-bold text-teal-900 text-sm">Mengikut Tertib</h4>
+                    <p class="text-xs text-gray-600 leading-relaxed">Setiap langkah perlu dilakukan secara berurutan mengikut susunan yang ditetapkan syarak.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 2. PANDUAN LANGKAH DEMI LANGKAH                -->
+        <!-- ============================================== -->
+        <section id="tab-panduan" class="tab-panel space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-2xl font-bold text-teal-900">Panduan Langkah demi Langkah</h2>
+                    <p class="text-sm text-gray-600">Ikuti 11 langkah berurutan bermula dengan Niat Wuduk sebagai langkah pertama.</p>
+                </div>
+                <div id="panduan-counter" class="text-sm font-semibold text-teal-700 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-200 self-start sm:self-auto">
+                    Langkah 1 / 11
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-teal-100 h-2.5 rounded-full overflow-hidden">
+                <div id="panduan-progress" class="bg-gradient-to-r from-teal-600 to-amber-400 h-full rounded-full transition-all duration-300" style="width: 10%;"></div>
+            </div>
+
+            <!-- Step Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-teal-100">
+                <div class="flex flex-col sm:flex-row gap-6 items-center">
+                    <!-- Visual Icon / Illustration -->
+                    <div id="panduan-icon-box" class="w-28 h-28 sm:w-36 sm:h-36 shrink-0 rounded-3xl bg-gradient-to-br from-teal-50 to-emerald-100 border border-teal-200 flex items-center justify-center text-6xl shadow-inner">
+                        🤲
+                    </div>
+
+                    <!-- Details -->
+                    <div class="flex-grow text-center sm:text-left space-y-3">
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                            <span id="panduan-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 border border-teal-300">
+                                Rukun
+                            </span>
+                            <span id="panduan-repeat" class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
+                                Ulangan: 1 kali
+                            </span>
+                        </div>
+                        <h3 id="panduan-title" class="text-2xl font-bold text-teal-900">1. Niat Wuduk</h3>
+                        <p id="panduan-desc" class="text-gray-600 text-sm sm:text-base leading-relaxed">
+                            Lafazkan niat wuduk di dalam hati: "Sahaja aku berwuduk kerana mengangkat hadas kecil fardu kerana Allah Taala" (dilakukan serentak ketika air mula membasuh bahagian muka).
+                        </p>
+                        <div id="panduan-arabic-box" class="pt-2">
+                            <p id="panduan-arabic" class="arabic-text text-2xl text-teal-800 font-bold">نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالَى</p>
+                            <p id="panduan-rumi" class="text-xs text-amber-700 italic">"Nawaitul wudhu-a liraf'il hadathil asghari fardhan lillahi ta'ala"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between pt-8 mt-6 border-t border-teal-50 gap-4">
+                    <button id="btn-prev-step" onclick="changePanduanStep(-1)" class="px-5 py-2.5 rounded-xl border border-teal-200 text-teal-800 font-semibold text-sm hover:bg-teal-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all flex items-center gap-2">
+                        ← Sebelum
+                    </button>
+                    <button id="btn-next-step" onclick="changePanduanStep(1)" class="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
+                        Seterusnya →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Step Selector Grid -->
+            <div class="bg-white/70 rounded-2xl p-4 border border-teal-100">
+                <p class="text-xs font-semibold text-teal-800 mb-3 uppercase tracking-wide">Pilih Langkah Pantas:</p>
+                <div id="panduan-dots" class="grid grid-cols-6 sm:grid-cols-11 gap-2">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 3. MOD AMALAN (SIMULASI PRAKTIS)               -->
+        <!-- ============================================== -->
+        <section id="tab-amalan" class="tab-panel space-y-6">
+            <div class="text-center max-w-xl mx-auto">
+                <h2 class="text-2xl font-bold text-teal-900">Mod Amalan Interaktif</h2>
+                <p class="text-sm text-gray-600 mt-1">Tekan butang air mengikut bilangan ulangan yang disyorkan untuk melengkapkan setiap langkah wuduk.</p>
+            </div>
+
+            <!-- Practice Active View -->
+            <div id="amalan-active-view" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-teal-100 max-w-2xl mx-auto text-center space-y-6">
+                <!-- Step Progress Indicator -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-xs font-semibold text-teal-700">
+                        <span id="amalan-step-label">Langkah 1 daripada 11</span>
+                        <span id="amalan-percent">0% Selesai</span>
+                    </div>
+                    <div class="w-full bg-teal-50 h-2.5 rounded-full overflow-hidden border border-teal-100">
+                        <div id="amalan-progress-bar" class="bg-teal-600 h-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Badge & Title -->
+                <div class="space-y-2 pt-2">
+                    <span id="amalan-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800">
+                        Rukun
+                    </span>
+                    <h3 id="amalan-title" class="text-2xl font-bold text-teal-900">Niat Wuduk</h3>
+                    <p id="amalan-desc" class="text-sm text-gray-600 max-w-md mx-auto">
+                        Lafazkan niat wuduk di dalam hati sebelum dan ketika memulakan basuhan muka.
+                    </p>
+                </div>
+
+                <!-- Interactive Tap Button -->
+                <div class="py-4 flex flex-col items-center justify-center">
+                    <button id="amalan-tap-btn" onclick="handleAmalanTap()" class="w-40 h-40 rounded-full bg-gradient-to-br from-teal-500 to-emerald-700 text-white shadow-xl flex flex-col items-center justify-center gap-1 transition-transform active:scale-95 hover:from-teal-600 hover:to-emerald-800 border-4 border-teal-100 focus:outline-none">
+                        <span id="amalan-emoji" class="text-5xl">🤲</span>
+                        <span id="amalan-tap-text" class="text-sm font-bold tracking-wide mt-1">Tekan (0/1)</span>
+                    </button>
+                    <p id="amalan-feedback" class="text-xs font-medium text-teal-600 mt-4 h-4">
+                        Ketuk butang di atas untuk melaksanakan langkah ini.
+                    </p>
+                </div>
+
+                <!-- Visual Tap Dots -->
+                <div id="amalan-tap-dots" class="flex justify-center gap-3">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="pt-4 border-t border-teal-50 flex justify-center">
+                    <button onclick="resetAmalan()" class="text-xs font-semibold text-gray-500 hover:text-teal-700 transition-colors">
+                        ↺ Mula Semula Dari Awal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Practice Completion Screen (Tahniah & Doa Selepas Wuduk) -->
+            <div id="amalan-complete-view" class="hidden bg-white rounded-3xl p-6 sm:p-10 shadow-md border border-amber-200 max-w-2xl mx-auto text-center space-y-6">
+                <div class="w-20 h-20 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-4xl shadow-inner">
+                    🎉
+                </div>
+                <div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-teal-900">Alhamdulillah, Tahniah!</h3>
+                    <p class="text-sm text-gray-600 mt-2">Anda telah berjaya menyelesaikan kesemua 11 langkah mengambil wuduk mengikut tertib.</p>
+                </div>
+
+                <!-- Doa Selepas Wuduk -->
+                <div class="bg-cream rounded-2xl p-5 sm:p-6 border border-amber-200/80 text-center space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">
+                        Doa Selepas Wuduk
+                    </span>
+                    <p class="arabic-text text-xl sm:text-2xl text-teal-900 font-bold leading-loose">
+                        أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ. اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ، وَاجْعَلْنِيْ مِنْ عِبَادِكَ الصَّالِحِيْنَ.
+                    </p>
+                    <p class="text-xs sm:text-sm text-amber-700 italic leading-relaxed">
+                        "Asyhadu alla ilaha illallah wahdahu la syarika lah, wa asyhadu anna Muhammadan 'abduhu wa rasuluh. Allahummaj'alni minat-tawwabina waj'alni minal-mutatahhirin, waj'alni min 'ibadikas-salihin."
+                    </p>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        <span class="font-semibold text-teal-800">Maksudnya:</span> "Aku bersaksi tiada Tuhan melainkan Allah yang Esa, tiada sekutu bagi-Nya, dan aku bersaksi Nabi Muhammad itu hamba dan Rasul-Nya. Ya Allah, jadikanlah aku daripada kalangan orang yang bertaubat, orang yang bersuci, dan hamba-Mu yang soleh."
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="resetAmalan()" class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-md transition-all">
+                        ↺ Ulang Semula Amalan
+                    </button>
+                    <button onclick="switchTab('kuiz')" class="px-6 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold text-sm transition-all">
+                        📝 Uji Kefahaman (Kuiz)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 4. BATAL WUDUK                                 -->
+        <!-- ============================================== -->
+        <section id="tab-batal" class="tab-panel space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-teal-900">Perkara Yang Membatalkan Wuduk</h2>
+                <p class="text-sm text-gray-600 mt-1">Jika berlaku salah satu perkara berikut, wuduk akan terbatal dan perlu diambil semula sebelum mendirikan solat.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Item 1 -->
+                <div class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl">
+                        💨
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-teal-900 text-base">1. Keluar Sesuatu dari Qubul atau Dubur</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            Sebarang benda yang keluar melalui kemaluan depan atau belakang sama ada berbentuk cecair, pepejal, atau angin (kentut).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl">
+                        😴
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-teal-900 text-base">2. Tidur Tidak Tetap Papan Punggung</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            Tidur dalam keadaan punggung tidak melekap rapat di tempat duduk atau berbaring sehingga hilang kesedaran.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl">
+                        🧠
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-teal-900 text-base">3. Hilang Akal</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            Hilang kewarasan disebabkan pengsan, mabuk, gila, atau kesan ubat bius yang membuatkan seseorang tidak sedarkan diri.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl">
+                        🤝
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-teal-900 text-base">4. Bersentuhan Kulit Bukan Mahram</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            Bersentuhan kulit antara lelaki dan perempuan yang halal berkahwin (bukan mahram) tanpa berlapik (mengikut mazhab Syafi'i).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm flex items-start gap-4 md:col-span-2">
+                    <div class="w-12 h-12 shrink-0 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl">
+                        ✋
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-teal-900 text-base">5. Menyentuh Kemaluan dengan Tapak Tangan</h3>
+                        <p class="text-sm text-gray-600 mt-1 leading-relaxed">
+                            Menyentuh qubul atau dubur manusia (sama ada milik sendiri atau orang lain) menggunakan bahagian dalam tapak tangan atau jari tanpa berlapik.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 5. KUIZ RINGKAS                                -->
+        <!-- ============================================== -->
+        <section id="tab-kuiz" class="tab-panel space-y-6">
+            <div class="text-center max-w-xl mx-auto">
+                <h2 class="text-2xl font-bold text-teal-900">Kuiz Ringkas Wuduk</h2>
+                <p class="text-sm text-gray-600 mt-1">Uji kefahaman anda tentang rukun, sunat, tertib, dan perkara yang membatalkan wuduk.</p>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quiz-active-view" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-teal-100 max-w-2xl mx-auto space-y-6">
+                <div class="flex items-center justify-between text-xs font-semibold text-teal-700">
+                    <span id="quiz-progress-text">Soalan 1 daripada 6</span>
+                    <span id="quiz-score-badge" class="bg-amber-50 text-amber-800 px-3 py-1 rounded-full border border-amber-200">Skor: 0</span>
+                </div>
+
+                <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-teal-900 leading-snug">
+                    Memuatkan soalan...
+                </h3>
+
+                <!-- Options Container -->
+                <div id="quiz-options" class="space-y-3">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Feedback Box -->
+                <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm leading-relaxed">
+                    <p id="quiz-feedback-title" class="font-bold mb-1"></p>
+                    <p id="quiz-feedback-desc"></p>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition-all">
+                        Soalan Seterusnya →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Result Screen -->
+            <div id="quiz-result-view" class="hidden bg-white rounded-3xl p-8 shadow-sm border border-teal-100 max-w-lg mx-auto text-center space-y-5">
+                <div id="quiz-result-emoji" class="text-6xl">🏆</div>
+                <div>
+                    <h3 class="text-2xl font-bold text-teal-900">Keputusan Kuiz Anda</h3>
+                    <p id="quiz-result-score" class="text-4xl font-extrabold text-teal-700 mt-2">6 / 6</p>
+                    <p id="quiz-result-msg" class="text-sm text-gray-600 mt-2"></p>
+                </div>
+                <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-md transition-all">
+                    ↺ Cuba Semula Kuiz
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-6 text-center text-xs text-teal-800/70 border-t border-teal-100/60 bg-white/50">
+        <p>Aplikasi Pembelajaran Interaktif <strong>Mengambil Wuduk</strong> • Dibina untuk kemudahan rujukan & amalan harian.</p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // DATA: 10 Langkah Mengambil Wuduk
+        // ==========================================
+        const wudukSteps = [
+            {
+                id: 1,
+                title: "Niat Wuduk",
+                type: "Rukun",
+                repeat: 1,
+                emoji: "✨",
+                desc: "Berniat wuduk di dalam hati kerana Allah Ta'ala. Menurut tertib syarak, niat ini disempurnakan serentak ketika air mula membasuh bahagian muka.",
+                arabic: "نَوَيْتُ الْوُضُوْءَ لِلّٰهِ تَعَالٰى",
+                rumi: "Nawaitul wudhu-a lillahi ta'ala",
+                meaning: "Maksudnya: \"Sahaja aku mengambil wuduk kerana Allah Ta'ala.\""
+            },
+            {
+                id: 2,
+                title: "Membaca Basmalah & Membasuh Tapak Tangan",
+                type: "Sunat",
+                repeat: 3,
+                emoji: "🧼",
+                desc: "Mulakan dengan membaca Bismillahirrahmanirrahim, kemudian basuh kedua-dua belah tangan hingga ke pergelangan tangan serta selati jari-jemari.",
+                arabic: "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                rumi: "Bismillahirrahmanirrahim",
+                meaning: "Maksudnya: \"Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang.\""
+            },
+            {
+                id: 3,
+                title: "Berkumur-kumur & Memasukkan Air ke Hidung (Istinsyaq)",
+                type: "Sunat",
+                repeat: 3,
+                emoji: "💧",
+                desc: "Masukkan air ke dalam mulut untuk berkumur-kumur dan luahkan semula, kemudian sedut sedikit air ke dalam hidung (istinsyaq) dan hembuskan keluar (istintsar) dengan lembut.",
+                arabic: "",
+                rumi: "",
+                meaning: ""
+            },
+            {
+                id: 4,
+                title: "Membasuh Muka",
+                type: "Rukun",
+                repeat: 3,
+                emoji: "😊",
+                desc: "Basuh seluruh muka dari tempat tumbuh anak rambut hingga ke dagu, dan dari anak telinga kanan ke anak telinga kiri secara menyeluruh (serentak dengan niat wuduk di dalam hati).",
+                arabic: "",
+                rumi: "",
+                meaning: ""
+            },
+            {
+                id: 5,
+                title: "Membasuh Kedua-dua Tangan hingga ke Siku",
+                type: "Rukun",
+                repeat: 3,
+                emoji: "💪",
+                desc: "Basuh tangan kanan diikuti tangan kiri bermula dari hujung jari hingga melepasi siku secara menyeluruh.",
+                arabic: "",
+                rumi: "",
+                meaning: ""
+            },
+            {
+                id: 6,
+                title: "Menyapu Sebahagian Kepala",
+                type: "Rukun",
+                repeat: 3,
+                emoji: "💆",
+                desc: "Basahkan tangan dan sapukan air ke atas sebahagian kulit kepala atau rambut dalam had kawasan kepala.",
+                arabic: "",
+                rumi: "",
+                meaning: ""
+            },
+            {
+                id: 7,
+                title: "Menyapu Kedua-dua Telinga",
+                type: "Sunat",
+                repeat: 3,
+                emoji: "👂",
+                desc: "Sapukan air ke bahagian dalam telinga menggunakan jari telunjuk dan bahagian belakang telinga menggunakan ibu jari.",
+                arabic: "",
+                rumi: "",
+                meaning: ""
+            },
+            {
+                id: 8,
+                title: "Membasuh Kedua-dua Kaki hingga ke Buku Lali",
+                type: "Rukun",
+                repeat: 3,
+                emoji: "🦶",
+                desc: "Basuh kaki kanan diikuti kaki kiri hingga melepasi kedua-dua buku lali. Pastikan air sampai ke celah jari kaki.",
+                arabic: "",
+                rumi: "",
+                meaning: ""
+            },
+            {
+                id: 9,
+                title: "Tertib",
+                type: "Rukun",
+                repeat: 1,
+                emoji: "📋",
+                desc: "Melakukan kesemua rukun wuduk mengikut susunan yang betul dan berurutan tanpa mendahulukan yang kemudian.",
+                arabic: "",
+                rumi: "",
+                meaning: ""
+            },
+            {
+                id: 10,
+                title: "Doa Selepas Wuduk",
+                type: "Sunat",
+                repeat: 1,
+                emoji: "🤲",
+                desc: "Menghadap kiblat sambil menadah tangan dan membaca doa selepas wuduk dengan penuh kesyukuran.",
+                arabic: "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ، اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ، وَاجْعَلْنِيْ مِنْ عِبَادِكَ الصَّالِحِيْنَ",
+                rumi: "Asyhadu alla ilaha illallahu wahdahu la syarika lah, wa asyhadu anna Muhammadan 'abduhu wa rasuluh. Allahummaj'alni minat-tawwabina waj'alni minal-mutathahhirina waj'alni min 'ibadikas-shalihin.",
+                meaning: "Maksudnya: \"Aku bersaksi tiada Tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya, dan aku bersaksi bahawa Nabi Muhammad adalah hamba dan Rasul-Nya. Ya Allah, jadikanlah aku daripada golongan orang yang bertaubat, orang yang bersuci, dan hamba-hamba-Mu yang soleh.\""
+            }
+        ];
+
+        // ==========================================
+        // DATA: Soalan Kuiz Ringkas
+        // ==========================================
+        const quizQuestions = [
+            {
+                question: "Antara berikut, yang manakah merupakan RUKUN (wajib) dalam mengambil wuduk?",
+                options: [
+                    "Berkumur-kumur sebanyak 3 kali",
+                    "Membasuh kedua-dua tangan hingga ke siku",
+                    "Menyapu kedua-dua belah telinga",
+                    "Membaca Bismillah"
+                ],
+                correct: 1,
+                explanation: "Membasuh kedua-dua tangan hingga ke siku adalah rukun wuduk. Berkumur, menyapu telinga, dan membaca Bismillah adalah amalan sunat."
+            },
+            {
+                question: "Bilakah waktu yang tepat untuk melafazkan niat wuduk di dalam hati?",
+                options: [
+                    "Sebelum masuk ke bilik air",
+                    "Ketika mula membasuh pergelangan tangan",
+                    "Serentak ketika air mula membasuh bahagian muka",
+                    "Selepas selesai membasuh kaki"
+                ],
+                correct: 2,
+                explanation: "Niat wuduk wajib dilakukan di dalam hati serentak ketika air pertama kali menyentuh mana-mana bahagian muka."
+            },
+            {
+                question: "Apakah maksud 'Tertib' dalam rukun wuduk?",
+                options: [
+                    "Mengambil wuduk dengan cepat",
+                    "Melakukan rukun wuduk mengikut susunan yang betul",
+                    "Membasuh setiap anggota sebanyak 3 kali sahaja",
+                    "Membaca doa selepas wuduk"
+                ],
+                correct: 1,
+                explanation: "Tertib bermaksud melakukan rukun-rukun wuduk secara berurutan mengikut susunan yang ditetapkan oleh syarak."
+            },
+            {
+                question: "Perkara manakah di bawah yang MEMBATALKAN wuduk?",
+                options: [
+                    "Bercakap dengan ahli keluarga",
+                    "Minum air kosong",
+                    "Keluar angin (kentut) dari dubur",
+                    "Menyentuh kulit ibu atau ayah kandung"
+                ],
+                correct: 2,
+                explanation: "Keluar sesuatu dari qubul atau dubur termasuk angin (kentut) adalah antara perkara yang membatalkan wuduk."
+            },
+            {
+                question: "Berapakah bilangan ulangan yang DISUNATKAN ketika membasuh anggota wuduk seperti muka dan tangan?",
+                options: [
+                    "1 kali sahaja",
+                    "2 kali",
+                    "3 kali",
+                    "5 kali"
+                ],
+                correct: 2,
+                explanation: "Wajib membasuh sekali bagi meratakan air, dan disunatkan mengulanginya sehingga 3 kali."
+            },
+            {
+                question: "Hukum menyapu kedua-dua belah telinga ketika mengambil wuduk adalah...",
+                options: [
+                    "Rukun (Wajib)",
+                    "Sunat",
+                    "Haram",
+                    "Makruh"
+                ],
+                correct: 1,
+                explanation: "Menyapu kedua-dua telinga adalah amalan sunat yang sangat digalakkan untuk menyempurnakan wuduk."
+            }
+        ];
+
+        // ==========================================
+        // NAVIGATION / TAB SWITCHING
+        // ==========================================
+        function switchTab(tabId) {
+            // Hide all panels
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            // Show target panel
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.add('active');
+
+            // Update nav button styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-teal-700', 'text-white', 'shadow-sm');
+                btn.classList.add('text-teal-800', 'hover:bg-teal-50');
+            });
+            const activeBtn = document.getElementById('nav-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-teal-700', 'text-white', 'shadow-sm');
+                activeBtn.classList.remove('text-teal-800', 'hover:bg-teal-50');
+            }
+
+            // Scroll smoothly to top on mobile
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // SECTION 2: PANDUAN LANGKAH DEMI LANGKAH
+        // ==========================================
+        let currentPanduanIndex = 0;
+
+        function renderPanduan() {
+            const step = wudukSteps[currentPanduanIndex];
+            const total = wudukSteps.length;
+
+            document.getElementById('panduan-counter').textContent = `Langkah ${step.id} / ${total}`;
+            document.getElementById('panduan-progress').style.width = `${((currentPanduanIndex + 1) / total) * 100}%`;
+            document.getElementById('panduan-icon-box').textContent = step.emoji;
+            document.getElementById('panduan-title').textContent = `${step.id}. ${step.title}`;
+            document.getElementById('panduan-desc').textContent = step.desc;
+            document.getElementById('panduan-repeat').textContent = `Ulangan: ${step.repeat} kali`;
+
+            // Badge styling
+            const badge = document.getElementById('panduan-badge');
+            badge.textContent = step.type;
+            if (step.type === 'Rukun') {
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 border border-teal-300';
+            } else {
+                badge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200';
+            }
+
+            // Arabic optional text
+            const arabicBox = document.getElementById('panduan-arabic-box');
+            if (step.arabic) {
+                arabicBox.classList.remove('hidden');
+                document.getElementById('panduan-arabic').textContent = step.arabic;
+                document.getElementById('panduan-rumi').textContent = `"${step.rumi}"`;
+            } else {
+                arabicBox.classList.add('hidden');
+            }
+
+            // Buttons state
+            document.getElementById('btn-prev-step').disabled = currentPanduanIndex === 0;
+            const nextBtn = document.getElementById('btn-next-step');
+            if (currentPanduanIndex === total - 1) {
+                nextBtn.innerHTML = 'Ke Mod Amalan →';
+                nextBtn.onclick = () => switchTab('amalan');
+            } else {
+                nextBtn.innerHTML = 'Seterusnya →';
+                nextBtn.onclick = () => changePanduanStep(1);
+            }
+
+            // Render quick dots
+            const dotsContainer = document.getElementById('panduan-dots');
+            dotsContainer.innerHTML = '';
+            wudukSteps.forEach((s, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = s.id;
+                btn.onclick = () => {
+                    currentPanduanIndex = idx;
+                    renderPanduan();
+                };
+                if (idx === currentPanduanIndex) {
+                    btn.className = 'h-9 rounded-lg font-bold text-xs bg-teal-700 text-white shadow-sm transition-all';
+                } else if (s.type === 'Rukun') {
+                    btn.className = 'h-9 rounded-lg font-semibold text-xs bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition-all';
+                } else {
+                    btn.className = 'h-9 rounded-lg font-semibold text-xs bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-all';
+                }
+                dotsContainer.appendChild(btn);
+            });
+        }
+
+        function changePanduanStep(delta) {
+            const nextIdx = currentPanduanIndex + delta;
+            if (nextIdx >= 0 && nextIdx < wudukSteps.length) {
+                currentPanduanIndex = nextIdx;
+                renderPanduan();
+            }
+        }
+
+        // ==========================================
+        // SECTION 3: MOD AMALAN (INTERACTIVE TAP)
+        // ==========================================
+        let amalanIndex = 0;
+        let amalanTapCount = 0;
+
+        function renderAmalan() {
+            const step = wudukSteps[amalanIndex];
+            const total = wudukSteps.length;
+
+            document.getElementById('amalan-step-label').textContent = `Langkah ${step.id} daripada ${total}`;
+            const pct = Math.round((amalanIndex / total) * 100);
+            document.getElementById('amalan-percent').textContent = `${pct}% Selesai`;
+            document.getElementById('amalan-progress-bar').style.width = `${pct}%`;
+
+            const badge = document.getElementById('amalan-badge');
+            badge.textContent = step.type;
+            badge.className = step.type === 'Rukun'
+                ? 'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800'
+                : 'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800';
+
+            document.getElementById('amalan-title').textContent = step.title;
+            document.getElementById('amalan-desc').textContent = step.desc;
+            document.getElementById('amalan-emoji').textContent = step.emoji;
+            document.getElementById('amalan-tap-text').textContent = `Tap (${amalanTapCount}/${step.repeat})`;
+
+            // Render tap indicator circles
+            const dotsContainer = document.getElementById('amalan-tap-dots');
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < step.repeat; i++) {
+                const dot = document.createElement('div');
+                dot.className = i < amalanTapCount
+                    ? 'w-4 h-4 rounded-full bg-teal-600 scale-110 transition-all shadow-sm'
+                    : 'w-4 h-4 rounded-full bg-teal-100 border border-teal-300 transition-all';
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function handleAmalanTap() {
+            const step = wudukSteps[amalanIndex];
+            const btn = document.getElementById('amalan-tap-btn');
+            const feedback = document.getElementById('amalan-feedback');
+
+            // Trigger visual ripple animation
+            btn.classList.remove('animate-tap-pulse');
+            void btn.offsetWidth; // force reflow
+            btn.classList.add('animate-tap-pulse');
+
+            amalanTapCount++;
+            renderAmalan();
+
+            if (amalanTapCount < step.repeat) {
+                feedback.textContent = `Bagus! Ketuk ${step.repeat - amalanTapCount} kali lagi.`;
+            } else {
+                feedback.textContent = "Selesai langkah ini! Beralih ke langkah seterusnya...";
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.disabled = false;
+                    amalanTapCount = 0;
+                    if (amalanIndex < wudukSteps.length - 1) {
+                        amalanIndex++;
+                        feedback.textContent = "Ketuk butang di atas untuk melaksanakan langkah ini.";
+                        renderAmalan();
+                    } else {
+                        // Show completion view
+                        document.getElementById('amalan-active-view').classList.add('hidden');
+                        document.getElementById('amalan-complete-view').classList.remove('hidden');
+                    }
+                }, 500);
+            }
+        }
+
+        function resetAmalan() {
+            amalanIndex = 0;
+            amalanTapCount = 0;
+            document.getElementById('amalan-complete-view').classList.add('hidden');
+            document.getElementById('amalan-active-view').classList.remove('hidden');
+            document.getElementById('amalan-feedback').textContent = "Ketuk butang di atas untuk melaksanakan langkah ini.";
+            renderAmalan();
+        }
+
+        // ==========================================
+        // SECTION 5: KUIZ RINGKAS
+        // ==========================================
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const q = quizQuestions[quizIndex];
+            document.getElementById('quiz-progress-text').textContent = `Soalan ${quizIndex + 1} daripada ${quizQuestions.length}`;
+            document.getElementById('quiz-score-badge').textContent = `Skor: ${quizScore}`;
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-2xl border border-teal-100 bg-cream/60 hover:bg-teal-50 hover:border-teal-300 text-sm sm:text-base font-medium text-gray-800 transition-all flex items-center gap-3';
+                btn.innerHTML = `<span class="w-7 h-7 shrink-0 rounded-full bg-white border border-teal-200 text-teal-800 font-bold text-xs flex items-center justify-center">${String.fromCharCode(65 + idx)}</span> <span>${optText}</span>`;
+                btn.onclick = () => selectQuizAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function selectQuizAnswer(selectedIndex, selectedBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[quizIndex];
+            const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const feedbackTitle = document.getElementById('quiz-feedback-title');
+            const feedbackDesc = document.getElementById('quiz-feedback-desc');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-sm sm:text-base font-semibold flex items-center gap-3';
+                }
+            });
+
+            if (selectedIndex === q.correct) {
+                quizScore++;
+                document.getElementById('quiz-score-badge').textContent = `Skor: ${quizScore}`;
+                feedbackBox.className = 'rounded-2xl p-4 text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+                feedbackTitle.textContent = '✅ Jawapan Betul!';
+            } else {
+                selectedBtn.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-900 text-sm sm:text-base font-semibold flex items-center gap-3';
+                feedbackBox.className = 'rounded-2xl p-4 text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-900';
+                feedbackTitle.textContent = '❌ Kurang Tepat';
+            }
+
+            feedbackDesc.textContent = q.explanation;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = quizIndex === quizQuestions.length - 1 ? 'Lihat Skor Akhir →' : 'Soalan Seterusnya →';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex < quizQuestions.length - 1) {
+                quizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-active-view').classList.add('hidden');
+            document.getElementById('quiz-result-view').classList.remove('hidden');
+            document.getElementById('quiz-result-score').textContent = `${quizScore} / ${quizQuestions.length}`;
+
+            const msg = document.getElementById('quiz-result-msg');
+            const emoji = document.getElementById('quiz-result-emoji');
+            if (quizScore === quizQuestions.length) {
+                emoji.textContent = '🏆';
+                msg.textContent = 'Cemerlang! Anda memahami kesemua asas mengambil wuduk dengan sangat baik.';
+            } else if (quizScore >= 4) {
+                emoji.textContent = '🌟';
+                msg.textContent = 'Bagus! Kefahaman anda sangat baik. Teruskan berlatih.';
+            } else {
+                emoji.textContent = '📚';
+                msg.textContent = 'Usaha yang baik! Anda boleh menyemak semula bahagian Panduan dan cuba lagi.';
+            }
+        }
+
+        function resetQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-view').classList.add('hidden');
+            document.getElementById('quiz-active-view').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        // Initialize application on load
+        window.onload = function() {
+            renderPanduan();
+            renderAmalan();
+            renderQuizQuestion();
+        };
+    </script>
+</body>
+</html>
